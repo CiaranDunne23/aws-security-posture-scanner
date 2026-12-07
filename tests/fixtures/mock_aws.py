@@ -1,0 +1,1 @@
+from scanner.mock_aws import create_mock_aws_clients

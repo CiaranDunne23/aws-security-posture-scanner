@@ -1,0 +1,95 @@
+{
+    "generated_at": "2026-12-07T19:31:08.722846+00:00",
+    "summary": {
+        "total": 8,
+        "total_findings": 8,
+        "critical": 0,
+        "high": 5,
+        "medium": 2,
+        "low": 1,
+        "informational": 0,
+        "errors": 0
+    },
+    "findings": [
+        {
+            "service": "S3",
+            "resource": "demo-public-bucket",
+            "check": "public_access_block",
+            "severity": "HIGH",
+            "title": "S3 public access protections incomplete",
+            "description": "One or more S3 Block Public Access settings are disabled.",
+            "recommendation": "Enable all four S3 Block Public Access settings unless a documented exception exists.",
+            "status": "FAIL"
+        },
+        {
+            "service": "S3",
+            "resource": "demo-public-bucket",
+            "check": "versioning",
+            "severity": "MEDIUM",
+            "title": "S3 bucket versioning is not enabled",
+            "description": "Bucket versioning is not currently enabled.",
+            "recommendation": "Enable versioning where recovery from accidental deletion or overwrites is required.",
+            "status": "FAIL"
+        },
+        {
+            "service": "S3",
+            "resource": "demo-public-bucket",
+            "check": "server_access_logging",
+            "severity": "LOW",
+            "title": "S3 server access logging not configured",
+            "description": "No server access logging destination was found.",
+            "recommendation": "Consider enabling server access logging or using an appropriate alternative audit solution.",
+            "status": "FAIL"
+        },
+        {
+            "service": "S3",
+            "resource": "demo-public-bucket",
+            "check": "bucket_policy_public_access",
+            "severity": "HIGH",
+            "title": "Potentially public S3 bucket policy",
+            "description": "An Allow statement contains a wildcard principal without a restricting condition.",
+            "recommendation": "Review the bucket policy and restrict access to explicitly authorised principals.",
+            "status": "FAIL"
+        },
+        {
+            "service": "IAM",
+            "resource": "demo-user",
+            "check": "console_mfa",
+            "severity": "HIGH",
+            "title": "IAM console user without MFA",
+            "description": "The IAM user has console access but no MFA device is registered.",
+            "recommendation": "Enable MFA for the IAM user or migrate to centrally managed federated access.",
+            "status": "FAIL"
+        },
+        {
+            "service": "EC2",
+            "resource": "sg-demo123 (demo-web-server)",
+            "check": "public_ssh",
+            "severity": "HIGH",
+            "title": "SSH exposed to the internet",
+            "description": "TCP port 22 is reachable from an unrestricted IP range.",
+            "recommendation": "Restrict SSH access to trusted IP addresses or use a managed access solution.",
+            "status": "FAIL"
+        },
+        {
+            "service": "CloudTrail",
+            "resource": "demo-trail",
+            "check": "multi_region_trail",
+            "severity": "MEDIUM",
+            "title": "CloudTrail is not configured for multiple regions",
+            "description": "The trail does not record events across all AWS regions.",
+            "recommendation": "Consider enabling multi-region trail coverage to improve account-wide visibility.",
+            "status": "FAIL"
+        },
+        {
+            "service": "CloudTrail",
+            "resource": "demo-trail",
+            "check": "logging_enabled",
+            "severity": "HIGH",
+            "title": "CloudTrail logging is stopped",
+            "description": "The trail exists but is not currently recording events.",
+            "recommendation": "Investigate the logging configuration and restart logging if appropriate.",
+            "status": "FAIL"
+        }
+    ]
+}

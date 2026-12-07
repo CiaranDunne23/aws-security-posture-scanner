@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Security Posture Report</title>
+    <style>
+        
+:root {
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --critical: #991b1b;
+    --high: #dc2626;
+    --medium: #d97706;
+    --low: #2563eb;
+    --success: #15803d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 32px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+header p {
+    color: var(--muted);
+}
+
+section {
+    margin-bottom: 28px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.summary-card {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.summary-card .label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.summary-card .value {
+    margin-top: 8px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.finding {
+    margin-bottom: 16px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.finding-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.severity {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.severity.CRITICAL {
+    background: #fee2e2;
+    color: var(--critical);
+}
+
+.severity.HIGH {
+    background: #fef2f2;
+    color: var(--high);
+}
+
+.severity.MEDIUM {
+    background: #fef3c7;
+    color: var(--medium);
+}
+
+.severity.LOW {
+    background: #dbeafe;
+    color: var(--low);
+}
+
+.finding p {
+    line-height: 1.6;
+}
+
+.resource {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.recommendation {
+    padding: 12px;
+    background: #f8fafc;
+    border-left: 3px solid var(--low);
+    border-radius: 4px;
+}
+
+footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<body>
+    <main>
+        <header>
+            <h1>AWS Security Posture Report</h1>
+            <p>Security assessment results</p>
+            <p>Generated: 2026-12-07T19:31:08.723397+00:00</p>
+        </header>
+
+        <section id="summary">
+            <h2>Executive Summary</h2>
+            <div class="summary-grid">
+                
+        <div class="summary-card">
+            <div class="label">Total findings</div>
+            <div class="value">8</div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="label">Critical</div>
+            <div class="value">0</div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="label">High</div>
+            <div class="value">5</div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="label">Medium</div>
+            <div class="value">2</div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="label">Low</div>
+            <div class="value">1</div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="label">Errors</div>
+            <div class="value">0</div>
+        </div>
+        
+            </div>
+        </section>
+
+        <section id="findings">
+            <h2>Security Findings</h2>
+            
+        <article class="finding">
+            <div class="finding-header">
+                <h3>S3 public access protections incomplete</h3>
+                <span class="severity HIGH">
+                    HIGH
+                </span>
+            </div>
+
+            <p class="resource">
+                Service: S3
+                | Resource: demo-public-bucket
+            </p>
+
+            <p>One or more S3 Block Public Access settings are disabled.</p>
+
+            <div class="recommendation">
+                <strong>Recommendation:</strong>
+                Enable all four S3 Block Public Access settings unless a documented exception exists.
+            </div>
+        </article>
+        
+        <article class="finding">
+            <div class="finding-header">
+                <h3>S3 bucket versioning is not enabled</h3>
+                <span class="severity MEDIUM">
+                    MEDIUM
+                </span>
+            </div>
+
+            <p class="resource">
+                Service: S3
+                | Resource: demo-public-bucket
+            </p>
+
+            <p>Bucket versioning is not currently enabled.</p>
+
+            <div class="recommendation">
+                <strong>Recommendation:</strong>
+                Enable versioning where recovery from accidental deletion or overwrites is required.
+            </div>
+        </article>
+        
+        <article class="finding">
+            <div class="finding-header">
+                <h3>S3 server access logging not configured</h3>
+                <span class="severity LOW">
+                    LOW
+                </span>
+            </div>
+
+            <p class="resource">
+                Service: S3
+                | Resource: demo-public-bucket
+            </p>
+
+            <p>No server access logging destination was found.</p>
+
+            <div class="recommendation">
+                <strong>Recommendation:</strong>
+                Consider enabling server access logging or using an appropriate alternative audit solution.
+            </div>
+        </article>
+        
+        <article class="finding">
+            <div class="finding-header">
+                <h3>Potentially public S3 bucket policy</h3>
+                <span class="severity HIGH">
+                    HIGH
+                </span>
+            </div>
+
+            <p class="resource">
+                Service: S3
+                | Resource: demo-public-bucket
+            </p>
+
+            <p>An Allow statement contains a wildcard principal without a restricting condition.</p>
+
+            <div class="recommendation">
+                <strong>Recommendation:</strong>
+                Review the bucket policy and restrict access to explicitly authorised principals.
+            </div>
+        </article>
+        
+        <article class="finding">
+            <div class="finding-header">
+                <h3>IAM console user without MFA</h3>
+                <span class="severity HIGH">
+                    HIGH
+                </span>
+            </div>
+
+            <p class="resource">
+                Service: IAM
+                | Resource: demo-user
+            </p>
+
+            <p>The IAM user has console access but no MFA device is registered.</p>
+
+            <div class="recommendation">
+                <strong>Recommendation:</strong>
+                Enable MFA for the IAM user or migrate to centrally managed federated access.
+            </div>
+        </article>
+        
+        <article class="finding">
+            <div class="finding-header">
+                <h3>SSH exposed to the internet</h3>
+                <span class="severity HIGH">
+                    HIGH
+                </span>
+            </div>
+
+            <p class="resource">
+                Service: EC2
+                | Resource: sg-demo123 (demo-web-server)
+            </p>
+
+            <p>TCP port 22 is reachable from an unrestricted IP range.</p>
+
+            <div class="recommendation">
+                <strong>Recommendation:</strong>
+                Restrict SSH access to trusted IP addresses or use a managed access solution.
+            </div>
+        </article>
+        
+        <article class="finding">
+            <div class="finding-header">
+                <h3>CloudTrail is not configured for multiple regions</h3>
+                <span class="severity MEDIUM">
+                    MEDIUM
+                </span>
+            </div>
+
+            <p class="resource">
+                Service: CloudTrail
+                | Resource: demo-trail
+            </p>
+
+            <p>The trail does not record events across all AWS regions.</p>
+
+            <div class="recommendation">
+                <strong>Recommendation:</strong>
+                Consider enabling multi-region trail coverage to improve account-wide visibility.
+            </div>
+        </article>
+        
+        <article class="finding">
+            <div class="finding-header">
+                <h3>CloudTrail logging is stopped</h3>
+                <span class="severity HIGH">
+                    HIGH
+                </span>
+            </div>
+
+            <p class="resource">
+                Service: CloudTrail
+                | Resource: demo-trail
+            </p>
+
+            <p>The trail exists but is not currently recording events.</p>
+
+            <div class="recommendation">
+                <strong>Recommendation:</strong>
+                Investigate the logging configuration and restart logging if appropriate.
+            </div>
+        </article>
+        
+        </section>
+
+        <footer>
+            AWS Security Posture Scanner | Automated assessment
+        </footer>
+    </main>
+</body>
+</html>
+
+</body>
+</html>
