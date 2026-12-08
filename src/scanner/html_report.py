@@ -1,4 +1,4 @@
-
+import shutil
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
@@ -83,15 +83,27 @@ def generate_html_report(findings, summary):
     )
 
 
+
 def write_html_report(findings, summary, output_path):
     """
-    Generate and save an HTML security report.
+    Generate and save an HTML security report and its stylesheet.
     """
 
     report = generate_html_report(findings, summary)
 
     path = Path(output_path)
     path.parent.mkdir(parents=True, exist_ok=True)
+
     path.write_text(report, encoding="utf-8")
+
+    template_css = (
+        Path(__file__).parent
+        / "templates"
+        / "styles.css"
+    )
+
+    output_css = path.parent / "styles.css"
+
+    shutil.copy2(template_css, output_css)
 
     return path
